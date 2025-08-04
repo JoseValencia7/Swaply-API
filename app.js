@@ -1,15 +1,24 @@
+// app.js
+require('dotenv').config(); // Cargar variables de entorno
 const express = require('express');
-const bodyParser = require('body-parser');
-const authRoutes = require('./routes/authRoutes');
+const mongoose = require('mongoose');
+const usuarioRoutes = require('./routes/usuarioRoutes');
+const conectarDB = require('./config/db');
 
 const app = express();
-app.use(bodyParser.json());
+const PORT = process.env.PORT || 3000;
 
-// Usamos las rutas de autenticación
-app.use('/api/auth', authRoutes);
+// Conexión a la base de datos
+conectarDB();
 
-// Iniciamos el servidor
-const PORT = 3000;
+// Middleware para interpretar JSON
+app.use(express.json());
+
+// Rutas de usuario
+app.use('/api/usuarios', usuarioRoutes);
+
+// Inicio del servidor
 app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
 });
+
